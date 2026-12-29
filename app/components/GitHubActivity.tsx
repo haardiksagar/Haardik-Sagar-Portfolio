@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type ContributionLevel =
   | "NONE"
@@ -67,12 +67,26 @@ function getMonthLabels(weeks: ContributionWeek[]): (string | null)[] {
   });
 }
 
+function formatDateLabel(isoDate: string): string {
+  const [year, monthStr, dayStr] = isoDate.split("-");
+  const monthName = MONTH_NAMES[Number(monthStr) - 1] ?? monthStr;
+  return `${monthName} ${Number(dayStr)}, ${year}`;
+}
+
+type HoveredCell = {
+  day: ContributionDay;
+  x: number;
+  y: number;
+};
+
 const WORKER_GITHUB_URL = "https://portfolio-views.lucifer7572.workers.dev/github";
 const GITHUB_PROFILE_URL = "https://github.com/haardiksagar";
 
 export default function GitHubActivity() {
   const [calendar, setCalendar] = useState<GitHubCalendar | null>(null);
   const [failed, setFailed] = useState(false);
+  const [hovered, setHovered] = useState<HoveredCell | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -98,21 +112,26 @@ export default function GitHubActivity() {
   }, []);
 
   return (
-    <div>
+    <div ref={containerRef} className="relative">
       <p className="font-display italic text-sm text-muted -mt-3 mb-6">
         A small record of showing up.
       </p>
 
-      <div className="rounded-lg border border-neutral-800 bg-panel overflow-hidden p-5 sm:p-6">
-        <div className="overflow-x-auto pb-2">
+      <div className="rounded-lg border border-neutral-800 bg-panel p-2.5 sm:p-3.5">
+        <div ref={containerRef} className="relative">
           {calendar ? (
-            <div className="inline-flex flex-col gap-2 min-w-max">
+            <div className="flex flex-col gap-2 w-full">
               {/* Month Labels */}
-              <div className="flex gap-[3px]">
+              <div
+                className="grid gap-[2px] w-full"
+                style={{
+                  gridTemplateColumns: `repeat(${calendar.weeks.length}, minmax(0, 1fr))`,
+                }}
+              >
                 {getMonthLabels(calendar.weeks).map((label, wIdx) => (
                   <div
                     key={wIdx}
-                    className="w-[10px] font-mono text-[10px] leading-none text-muted whitespace-nowrap overflow-visible"
+                    className="font-mono text-[9px] sm:text-[10px] leading-none text-muted whitespace-nowrap overflow-visible"
                   >
                     {label ?? ""}
                   </div>
@@ -120,20 +139,38 @@ export default function GitHubActivity() {
               </div>
 
               {/* Contribution Grid */}
-              <div className="flex gap-[3px]">
+              <div
+                className="grid gap-[2px] w-full"
+                style={{
+                  gridTemplateColumns: `repeat(${calendar.weeks.length}, minmax(0, 1fr))`,
+                }}
+              >
                 {calendar.weeks.map((week, wIdx) => (
-                  <div key={wIdx} className="flex flex-col gap-[3px]">
-                    {week.contributionDays.map((day) => (
-                      <span
-                        key={day.date}
-                        title={`${day.contributionCount} contribution${
-                          day.contributionCount === 1 ? "" : "s"
-                        } on ${day.date}`}
-                        className={`w-[10px] h-[10px] rounded-[2px] transition-colors ${
-                          LEVEL_CLASS[day.contributionLevel] ?? LEVEL_CLASS.NONE
-                        }`}
-                      />
-                    ))}
+                  <div key={wIdx} className="flex flex-col gap-[2px]">
+                    {week.contributionDays.map((day) => {
+                      const isHovered = hovered?.day.date === day.date;
+                      return (
+                        <span
+                          key={day.date}
+                          onMouseEnter={(e) => {
+                            const cellRect = e.currentTarget.getBoundingClientRect();
+                            const boxRect = containerRef.current?.getBoundingClientRect();
+                            if (!boxRect) return;
+                            setHovered({
+                              day,
+                              x: cellRect.left - boxRect.left + cellRect.width / 2,
+                              y: cellRect.top - boxRect.top - 8,
+                            });
+                          }}
+                          onMouseLeave={() => setHovered(null)}
+                          className={`w-full aspect-square rounded-[2px] transition-colors cursor-default ${
+                            isHovered
+                              ? "bg-[#22c55e] opacity-100 ring-2 ring-[#22c55e]/35"
+                              : LEVEL_CLASS[day.contributionLevel] ?? LEVEL_CLASS.NONE
+                          }`}
+                        />
+                      );
+                    })}
                   </div>
                 ))}
               </div>
@@ -143,13 +180,18 @@ export default function GitHubActivity() {
               Unable to load GitHub activity right now.
             </p>
           ) : (
-            <div className="inline-flex gap-[3px] min-w-max animate-pulse">
-              {Array.from({ length: 52 }).map((_, wIdx) => (
-                <div key={wIdx} className="flex flex-col gap-[3px]">
+            <div
+              className="grid gap-[2px] w-full animate-pulse"
+              style={{
+                gridTemplateColumns: "repeat(53, minmax(0, 1fr))",
+              }}
+            >
+              {Array.from({ length: 53 }).map((_, wIdx) => (
+                <div key={wIdx} className="flex flex-col gap-[2px]">
                   {Array.from({ length: 7 }).map((__, dIdx) => (
                     <span
                       key={dIdx}
-                      className="w-[10px] h-[10px] rounded-[2px] bg-line opacity-40"
+                      className="w-full aspect-square rounded-[2px] bg-line opacity-40"
                     />
                   ))}
                 </div>
@@ -180,6 +222,25 @@ export default function GitHubActivity() {
           </span>
         </a>
       </div>
+      {hovered && (
+        <div
+          role="tooltip"
+          style={{
+            left: hovered.x,
+            top: hovered.y,
+            transform: "translate(-50%, -100%)",
+          }}
+          className="absolute z-50 pointer-events-none rounded bg-[#0B0B0C] text-[#F2F1EC] border border-neutral-800 px-3 py-2 shadow-lg font-mono text-[11px] leading-snug whitespace-nowrap"
+        >
+          <div className="font-medium">
+            {formatDateLabel(hovered.day.date)}
+          </div>
+          <div className="text-[#8B8B8D]">
+            {hovered.day.contributionCount} contribution
+            {hovered.day.contributionCount === 1 ? "" : "s"}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
