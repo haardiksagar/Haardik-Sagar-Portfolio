@@ -56,30 +56,36 @@ export const previously = [
 
 export const projects = [
   {
-    name: "IronBook (HFT Matching Engine)",
+    name: "IronBook",
     role: "Creator",
+    tagline: "low-latency stock exchange matching engine in Java 21",
     detail: "A single-node, low-latency stock exchange matching engine built from scratch in Java 21. Inspired by the LMAX Disruptor architecture used by real financial exchanges to process millions of orders per second.",
     image: "assets/IronBook.png",
     techStack: "Java | Spring Boot | TCP Sockets | Next.js",
     github: "https://github.com/haardiksagar/IornBook_Matching_Engine",
+    active: true,
   },
   {
-    name: "PeerLink (2025)",
+    name: "PeerLink",
     role: "Creator",
+    tagline: "framework-less P2P networking & concurrent TCP file transfers",
     detail: "A framework-less peer-to-peer backend built from scratch to explore low-level networking, custom HTTP parsing, and concurrent TCP file transfers.",
     image: "assets/peerLink.png",
     github: "https://github.com/haardiksagar/Peer-Link",
-    link: "project-1h72y.vercel.app",
-    techStack: "Java(Core/Vanilla)"
+    link: "https://project-1h72y.vercel.app",
+    techStack: "Java (Core/Vanilla)",
+    active: true,
   },
   {
-    name: "Trimly (2026)",
+    name: "Trimly",
     role: "Creator",
+    tagline: "scalable URL shortener with stateless auth & analytics",
     detail: "A production-style URL shortening service featuring stateless authentication, rate limiting, analytics, and scalable backend architecture.",
     image: "assets/Trimly.png",
     github: "https://github.com/haardiksagar",
     link: "https://github.com",
-    techStack: "Spring Boot | Supabase | Vite | Vanilla JS"
+    techStack: "Spring Boot | Supabase | Vite | Vanilla JS",
+    active: false,
   },
   // {
   //   name: "OmniRAG-Engine",
