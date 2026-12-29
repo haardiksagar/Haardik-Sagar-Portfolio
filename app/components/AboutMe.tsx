@@ -3,7 +3,7 @@ import SectionLabel from "./SectionLabel";
 
 export default function AboutMe() {
   return (
-    <section className="mt-16">
+    <section id="about" className="mt-16">
       <div className="flex items-center gap-4 mb-6">
         <h2 className="font-display text-2xl text-paper lowercase">
           / {about.eyebrow}
@@ -13,7 +13,7 @@ export default function AboutMe() {
 
       <div className="mt-8 flex flex-col-reverse md:flex-row gap-10 md:gap-14 items-start">
         {/* Text Content */}
-        <div className="flex-1 space-y-5 text-[15px] leading-relaxed text-muted max-w-[60ch]">
+        <div className="flex-1 space-y-5 text-base sm:text-[18px] leading-relaxed text-muted max-w-[60ch]">
           <p dangerouslySetInnerHTML={{ __html: about.intro }} />
         </div>
 
