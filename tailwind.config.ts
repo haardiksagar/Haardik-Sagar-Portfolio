@@ -24,7 +24,7 @@ const config: Config = {
         cinzel: ["var(--font-cinzel)"],
       },
       maxWidth: {
-        content: "680px",
+        content: "880px",
       },
       keyframes: {
         fadeUp: {
