@@ -25,11 +25,11 @@ type GitHubCalendar = {
 };
 
 const LEVEL_CLASS: Record<ContributionLevel, string> = {
-  NONE: "bg-line/60",
-  FIRST_QUARTILE: "bg-paper/25",
-  SECOND_QUARTILE: "bg-paper/50",
-  THIRD_QUARTILE: "bg-paper/75",
-  FOURTH_QUARTILE: "bg-paper",
+  NONE: "bg-line opacity-60",
+  FIRST_QUARTILE: "bg-paper opacity-25",
+  SECOND_QUARTILE: "bg-paper opacity-50",
+  THIRD_QUARTILE: "bg-paper opacity-75",
+  FOURTH_QUARTILE: "bg-paper opacity-100",
 };
 
 const WORKER_GITHUB_URL = "https://portfolio-views.lucifer7572.workers.dev/github";
@@ -68,7 +68,7 @@ export default function GitHubActivity() {
         A small record of showing up.
       </p>
 
-      <div className="border border-line bg-panel/40 p-5 sm:p-6">
+      <div className="border border-line bg-panel p-5 sm:p-6">
         <div className="overflow-x-auto pb-2">
           {calendar ? (
             <div className="inline-flex gap-[3px] min-w-max">
@@ -99,7 +99,7 @@ export default function GitHubActivity() {
                   {Array.from({ length: 7 }).map((__, dIdx) => (
                     <span
                       key={dIdx}
-                      className="w-[10px] h-[10px] rounded-[2px] bg-line/40"
+                      className="w-[10px] h-[10px] rounded-[2px] bg-line opacity-40"
                     />
                   ))}
                 </div>
