@@ -45,7 +45,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
 
               <div className="min-w-0">
                 <div className="flex items-center gap-3">
-                  <h3 className="font-body text-2xl sm:text-[28px] font-normal tracking-tight text-paper group-hover:text-gold transition-colors duration-200 truncate">
+                  <h3 className="font-body text-2xl sm:text-[28px] font-normal leading-snug tracking-tight text-paper group-hover:text-gold transition-colors duration-200">
                     {project.name}
                   </h3>
                   <span
@@ -57,7 +57,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
                 </div>
 
                 {subtitle && (
-                  <p className="font-display italic text-[13px] sm:text-sm text-muted mt-1 leading-snug">
+                  <p className="font-body text-[13px] sm:text-sm text-muted mt-2 leading-snug">
                     {subtitle}
                   </p>
                 )}
