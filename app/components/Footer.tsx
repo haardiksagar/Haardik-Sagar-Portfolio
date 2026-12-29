@@ -11,7 +11,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="mt-24 mb-0 flex flex-col items-center text-center">
+    <footer className="flex flex-col items-center text-center">
       {/* Editorial sign-off */}
       <h2 className="font-display italic text-5xl sm:text-6xl text-paper tracking-tight">
         see you soon
