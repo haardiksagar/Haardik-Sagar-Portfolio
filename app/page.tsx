@@ -1,6 +1,6 @@
 import Header from "./components/Header";
 import AboutMe from "./components/AboutMe";
-import ProjectCarousel from "./components/ProjectCarousel";
+import ProjectList from "./components/ProjectList";
 import Currently from "./components/Currently";
 import AccordionList from "./components/AccordionList";
 import FadeInSection from "./components/FadeInSection";
@@ -21,7 +21,7 @@ export default function Home() {
       <FadeInSection>
         <section className="mt-16">
           <SectionLabel>Projects</SectionLabel>
-          <ProjectCarousel projects={projects} />
+          <ProjectList projects={projects} />
         </section>
       </FadeInSection>
 
