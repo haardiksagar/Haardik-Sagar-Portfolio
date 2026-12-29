@@ -30,7 +30,7 @@ export default function Home() {
       {/* Continuous vertical hatched frame rails flanking the content column */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden sm:flex fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[720px] justify-between z-0"
+        className="pointer-events-none hidden sm:flex fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[920px] justify-between z-0"
       >
         <div className="w-5 h-full border-x border-line hatch-rail" />
         <div className="w-5 h-full border-x border-line hatch-rail" />
@@ -43,7 +43,7 @@ export default function Home() {
         {/* Header with scoped background video */}
         <div
           id="intro"
-          className="relative overflow-hidden mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-16"
+          className="relative overflow-hidden mx-auto max-w-[880px] px-6 sm:px-8 py-12 sm:py-16"
         >
           <video
             aria-hidden="true"
@@ -67,7 +67,7 @@ export default function Home() {
         <BandDivider />
 
         {/* About */}
-        <div className="mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-14">
+        <div className="mx-auto max-w-[880px] px-6 sm:px-8 py-12 sm:py-14">
           <AboutMe />
         </div>
 
@@ -77,7 +77,7 @@ export default function Home() {
         <FadeInSection>
           <section
             id="projects"
-            className="mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-14"
+            className="mx-auto max-w-[880px] px-6 sm:px-8 py-12 sm:py-14"
           >
             <SectionLabel>Projects</SectionLabel>
             <ProjectList projects={projects} />
@@ -89,7 +89,7 @@ export default function Home() {
         {/* Technical */}
         <section
           id="technical"
-          className="mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-14"
+          className="mx-auto max-w-[880px] px-6 sm:px-8 py-12 sm:py-14"
         >
           <SectionLabel>Technical</SectionLabel>
           <Terminal />
@@ -101,7 +101,7 @@ export default function Home() {
         <FadeInSection>
           <section
             id="activity"
-            className="mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-14"
+            className="mx-auto max-w-[880px] px-6 sm:px-8 py-12 sm:py-14"
           >
             <SectionLabel>GitHub activity</SectionLabel>
             <GitHubActivity />
@@ -113,7 +113,7 @@ export default function Home() {
         {/* Contact */}
         <section
           id="contact"
-          className="mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-14"
+          className="mx-auto max-w-[880px] px-6 sm:px-8 py-12 sm:py-14"
         >
           <ContactCTA />
         </section>
@@ -121,7 +121,7 @@ export default function Home() {
         <BandDivider />
 
         {/* Footer */}
-        <div className="mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-14">
+        <div className="mx-auto max-w-[880px] px-6 sm:px-8 py-12 sm:py-14">
           <Footer />
         </div>
 
