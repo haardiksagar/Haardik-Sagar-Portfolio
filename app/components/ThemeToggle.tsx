@@ -19,7 +19,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="flex items-center gap-2 font-mono text-xs tracking-[0.1em] text-muted hover:text-gold transition-colors duration-200 mt-6"
+      className="flex items-center gap-2 font-mono text-xs tracking-[0.1em] text-[#E5E4DF] hover:text-[#C6A15B] transition-colors duration-200 mt-6"
     >
       {isDark ? (
         <>
