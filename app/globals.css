@@ -44,6 +44,7 @@ html {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {
@@ -67,6 +68,16 @@ body {
   color: var(--color-ink);
 }
 
+.hatch-rail {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 5px,
+    var(--color-line) 5px,
+    var(--color-line) 6px
+  );
+}
+
 a {
   color: inherit;
 }
@@ -80,13 +91,16 @@ a {
 ::-webkit-scrollbar {
   width: 10px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--color-ink);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--color-line);
   border-radius: 8px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-muted);
 }
