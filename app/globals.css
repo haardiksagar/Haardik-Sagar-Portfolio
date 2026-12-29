@@ -13,7 +13,7 @@
   --color-ink: #0B0B0C;
   --color-paper: #F2F1EC;
   --color-panel: #141415;
-  --color-line: #242426;
+  --color-line: #3A3A3E;
   --color-muted: #8B8B8D;
   --color-muted2: #5C5C5E;
   --color-gold: #C6A15B;
@@ -69,13 +69,11 @@ body {
 }
 
 .hatch-rail {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 5px,
-    var(--color-line) 5px,
-    var(--color-line) 6px
-  );
+  background-image: repeating-linear-gradient(-45deg,
+      transparent,
+      transparent 5px,
+      var(--color-line) 5px,
+      var(--color-line) 6px);
 }
 
 a {
