@@ -30,7 +30,7 @@ export default function ThemeToggle({
         type="button"
         onClick={() => setTheme(isDark ? "light" : "dark")}
         aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-line font-mono text-[10px] tracking-[0.14em] uppercase text-muted hover:text-paper hover:border-muted2 transition-colors shrink-0"
+        className="flex items-center justify-center gap-1.5 sm:w-[84px] px-2.5 py-1.5 rounded border border-line font-mono text-[10px] tracking-[0.14em] uppercase text-muted hover:text-paper hover:border-muted2 transition-colors shrink-0"
       >
         {isDark ? (
           <>
