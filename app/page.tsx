@@ -8,19 +8,24 @@ import Terminal from "./components/Terminal";
 import GitHubActivity from "./components/GitHubActivity";
 import Achievements from "./components/Achievements";
 import Footer from "./components/Footer";
+import SideNav from "./components/SideNav";
 import ContactCTA from "./components/ContactCTA";
 import SectionLabel from "./components/SectionLabel";
 import { previously, projects } from "./content";
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-content px-6 sm:px-8 py-16 sm:py-24">
-      <Header />
+    <main className="mx-auto max-w-content px-6 sm:px-8 pt-16 pb-8 sm:pt-24 sm:pb-10">
+      <SideNav />
+
+      <div id="intro">
+        <Header />
+      </div>
 
       <AboutMe />
 
       <FadeInSection>
-        <section className="mt-16">
+        <section id="projects" className="mt-16">
           <SectionLabel>Projects</SectionLabel>
           <ProjectList projects={projects} />
         </section>
@@ -33,13 +38,13 @@ export default function Home() {
         <AccordionList items={previously} />
       </section> */}
 
-      <section className="mt-16">
+      <section id="technical" className="mt-16">
         <SectionLabel>Technical</SectionLabel>
         <Terminal />
       </section>
 
       <FadeInSection>
-        <section className="mt-16">
+        <section id="activity" className="mt-16">
           <SectionLabel>GitHub activity</SectionLabel>
           <GitHubActivity />
         </section>
@@ -50,7 +55,7 @@ export default function Home() {
         <Achievements />
       </section> */}
 
-      <section className="mt-20">
+      <section id="contact" className="mt-20">
         <ContactCTA />
       </section>
 
