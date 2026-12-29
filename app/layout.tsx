@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "./components/ThemeProvider";
-import BackgroundVideo from "./components/BackgroundVideo";
 import Intro from "./components/Intro";
 
 const cinzel = localFont({
@@ -57,7 +56,6 @@ export default function RootLayout({
       <body className={`font-body bg-ink text-paper antialiased ${cinzel.variable}`}>
         <Intro name="haardik." label="Loading" once={false} />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-          <BackgroundVideo />
           {/* {children} is where Next.js automatically injects your page.tsx content */}
           {children}
         </ThemeProvider>
