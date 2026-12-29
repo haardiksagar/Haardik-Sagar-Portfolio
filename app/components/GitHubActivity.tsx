@@ -32,6 +32,41 @@ const LEVEL_CLASS: Record<ContributionLevel, string> = {
   FOURTH_QUARTILE: "bg-paper opacity-100",
 };
 
+const MONTH_NAMES = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+function getMonthLabels(weeks: ContributionWeek[]): (string | null)[] {
+  return weeks.map((week, idx) => {
+    const firstDay = week.contributionDays[0];
+    if (!firstDay) return null;
+    const month = Number(firstDay.date.slice(5, 7)) - 1;
+    if (idx === 0) {
+      const nextFirstDay = weeks[1]?.contributionDays[0];
+      const nextMonth = nextFirstDay
+        ? Number(nextFirstDay.date.slice(5, 7)) - 1
+        : month;
+      return month === nextMonth ? MONTH_NAMES[month] : null;
+    }
+    const prevFirstDay = weeks[idx - 1]?.contributionDays[0];
+    const prevMonth = prevFirstDay
+      ? Number(prevFirstDay.date.slice(5, 7)) - 1
+      : -1;
+    return month !== prevMonth ? MONTH_NAMES[month] : null;
+  });
+}
+
 const WORKER_GITHUB_URL = "https://portfolio-views.lucifer7572.workers.dev/github";
 const GITHUB_PROFILE_URL = "https://github.com/haardiksagar";
 
@@ -71,22 +106,37 @@ export default function GitHubActivity() {
       <div className="border border-line bg-panel p-5 sm:p-6">
         <div className="overflow-x-auto pb-2">
           {calendar ? (
-            <div className="inline-flex gap-[3px] min-w-max">
-              {calendar.weeks.map((week, wIdx) => (
-                <div key={wIdx} className="flex flex-col gap-[3px]">
-                  {week.contributionDays.map((day) => (
-                    <span
-                      key={day.date}
-                      title={`${day.contributionCount} contribution${
-                        day.contributionCount === 1 ? "" : "s"
-                      } on ${day.date}`}
-                      className={`w-[10px] h-[10px] rounded-[2px] transition-colors ${
-                        LEVEL_CLASS[day.contributionLevel] ?? LEVEL_CLASS.NONE
-                      }`}
-                    />
-                  ))}
-                </div>
-              ))}
+            <div className="inline-flex flex-col gap-2 min-w-max">
+              {/* Month Labels */}
+              <div className="flex gap-[3px]">
+                {getMonthLabels(calendar.weeks).map((label, wIdx) => (
+                  <div
+                    key={wIdx}
+                    className="w-[10px] font-mono text-[10px] leading-none text-muted whitespace-nowrap overflow-visible"
+                  >
+                    {label ?? ""}
+                  </div>
+                ))}
+              </div>
+
+              {/* Contribution Grid */}
+              <div className="flex gap-[3px]">
+                {calendar.weeks.map((week, wIdx) => (
+                  <div key={wIdx} className="flex flex-col gap-[3px]">
+                    {week.contributionDays.map((day) => (
+                      <span
+                        key={day.date}
+                        title={`${day.contributionCount} contribution${
+                          day.contributionCount === 1 ? "" : "s"
+                        } on ${day.date}`}
+                        className={`w-[10px] h-[10px] rounded-[2px] transition-colors ${
+                          LEVEL_CLASS[day.contributionLevel] ?? LEVEL_CLASS.NONE
+                        }`}
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           ) : failed ? (
             <p className="font-mono text-xs text-muted py-6 text-center">
