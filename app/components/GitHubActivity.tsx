@@ -199,6 +199,31 @@ export default function GitHubActivity() {
             </div>
           )}
         </div>
+
+        <div className="border-t border-dashed border-line mt-4 pt-3 flex items-center justify-end gap-2">
+          <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-muted">
+            LESS
+          </span>
+          <div className="flex items-center gap-[3px]">
+            {(
+              [
+                "NONE",
+                "FIRST_QUARTILE",
+                "SECOND_QUARTILE",
+                "THIRD_QUARTILE",
+                "FOURTH_QUARTILE",
+              ] as ContributionLevel[]
+            ).map((level) => (
+              <span
+                key={level}
+                className={`w-[10px] h-[10px] rounded-[2px] border border-line ${LEVEL_CLASS[level]}`}
+              />
+            ))}
+          </div>
+          <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-muted">
+            MORE
+          </span>
+        </div>
       </div>
 
       <div className="border-t border-line mt-5 pt-4 flex items-center justify-between gap-4">
