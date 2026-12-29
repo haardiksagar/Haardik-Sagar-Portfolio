@@ -28,10 +28,10 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
         const subtitle = project.tagline || project.detail;
         const formattedStack = project.techStack
           ? project.techStack
-              .split("|")
-              .map((item) => item.trim())
-              .filter(Boolean)
-              .join(" · ")
+            .split("|")
+            .map((item) => item.trim())
+            .filter(Boolean)
+            .join(" · ")
           : null;
         const isActive = project.active ?? true;
 
@@ -57,7 +57,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
                 </div>
 
                 {subtitle && (
-                  <p className="font-body text-[13px] sm:text-sm text-muted mt-2 leading-snug">
+                  <p className="font-display italic text-[13px] sm:text-sm text-muted mt-2 leading-snug">
                     {subtitle}
                   </p>
                 )}
@@ -69,9 +69,8 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
               <div className="flex items-center gap-2.5 pl-9 sm:pl-0 shrink-0">
                 <span
                   aria-hidden="true"
-                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                    isActive ? "bg-gold" : "border border-muted2"
-                  }`}
+                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${isActive ? "bg-gold" : "border border-muted2"
+                    }`}
                 />
                 <span className="font-mono text-[11px] text-muted tracking-wide">
                   {formattedStack}
