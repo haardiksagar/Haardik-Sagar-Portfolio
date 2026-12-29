@@ -103,7 +103,7 @@ export default function GitHubActivity() {
         A small record of showing up.
       </p>
 
-      <div className="border border-line bg-panel p-5 sm:p-6">
+      <div className="rounded-lg border border-neutral-800 bg-panel overflow-hidden p-5 sm:p-6">
         <div className="overflow-x-auto pb-2">
           {calendar ? (
             <div className="inline-flex flex-col gap-2 min-w-max">
