@@ -3,7 +3,7 @@ import SectionLabel from "./SectionLabel";
 
 export default function AboutMe() {
   return (
-    <section id="about" className="mt-16">
+    <section id="about">
       <div className="flex items-center gap-4 mb-6">
         <h2 className="font-display text-2xl text-paper lowercase">
           / {about.eyebrow}
