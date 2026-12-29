@@ -1,65 +1,112 @@
 import Header from "./components/Header";
 import AboutMe from "./components/AboutMe";
 import ProjectList from "./components/ProjectList";
-import Currently from "./components/Currently";
-import AccordionList from "./components/AccordionList";
 import FadeInSection from "./components/FadeInSection";
 import Terminal from "./components/Terminal";
 import GitHubActivity from "./components/GitHubActivity";
-import Achievements from "./components/Achievements";
 import Footer from "./components/Footer";
-import SideNav from "./components/SideNav";
 import ContactCTA from "./components/ContactCTA";
 import SectionLabel from "./components/SectionLabel";
-import { previously, projects } from "./content";
+import SideNav from "./components/SideNav";
+import TopNav from "./components/TopNav";
+import { projects } from "./content";
+
+function BandDivider() {
+  return (
+    <div
+      aria-hidden="true"
+      className="w-full h-3.5 border-y border-line relative z-10"
+    />
+  );
+}
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-content px-6 sm:px-8 pt-16 pb-8 sm:pt-24 sm:pb-10">
+    <div className="relative min-h-screen overflow-x-clip">
+      <TopNav />
       <SideNav />
 
-      <div id="intro">
-        <Header />
+      {/* Continuous vertical hatched frame rails flanking the content column */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden sm:flex fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[720px] justify-between z-0"
+      >
+        <div className="w-5 h-full border-x border-line hatch-rail" />
+        <div className="w-5 h-full border-x border-line hatch-rail" />
       </div>
 
-      <AboutMe />
+      <main className="relative z-10">
+        {/* Top horizontal frame line */}
+        <BandDivider />
 
-      <FadeInSection>
-        <section id="projects" className="mt-16">
-          <SectionLabel>Projects</SectionLabel>
-          <ProjectList projects={projects} />
+        {/* Header */}
+        <div id="intro" className="mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-16">
+          <Header />
+        </div>
+
+        <BandDivider />
+
+        {/* About */}
+        <div className="mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-14">
+          <AboutMe />
+        </div>
+
+        <BandDivider />
+
+        {/* Projects */}
+        <FadeInSection>
+          <section
+            id="projects"
+            className="mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-14"
+          >
+            <SectionLabel>Projects</SectionLabel>
+            <ProjectList projects={projects} />
+          </section>
+        </FadeInSection>
+
+        <BandDivider />
+
+        {/* Technical */}
+        <section
+          id="technical"
+          className="mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-14"
+        >
+          <SectionLabel>Technical</SectionLabel>
+          <Terminal />
         </section>
-      </FadeInSection>
 
-      {/* <Currently />
+        <BandDivider />
 
-      <section className="mt-16">
-        <SectionLabel>Previously</SectionLabel>
-        <AccordionList items={previously} />
-      </section> */}
+        {/* GitHub Activity */}
+        <FadeInSection>
+          <section
+            id="activity"
+            className="mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-14"
+          >
+            <SectionLabel>GitHub activity</SectionLabel>
+            <GitHubActivity />
+          </section>
+        </FadeInSection>
 
-      <section id="technical" className="mt-16">
-        <SectionLabel>Technical</SectionLabel>
-        <Terminal />
-      </section>
+        <BandDivider />
 
-      <FadeInSection>
-        <section id="activity" className="mt-16">
-          <SectionLabel>GitHub activity</SectionLabel>
-          <GitHubActivity />
+        {/* Contact */}
+        <section
+          id="contact"
+          className="mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-14"
+        >
+          <ContactCTA />
         </section>
-      </FadeInSection>
-          
-      {/* <section className="mt-16">
-        <SectionLabel>Achievements</SectionLabel>
-        <Achievements />
-      </section> */}
 
-      <section id="contact" className="mt-20">
-        <ContactCTA />
-      </section>
+        <BandDivider />
 
-      <Footer />
-    </main>
+        {/* Footer */}
+        <div className="mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-14">
+          <Footer />
+        </div>
+
+        <BandDivider />
+      </main>
+    </div>
   );
 }
