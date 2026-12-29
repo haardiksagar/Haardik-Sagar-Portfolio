@@ -9,7 +9,8 @@ export default function Header() {
   const [days, setDays] = useState(0);
 
   useEffect(() => {
-    const target = 686;
+    const startDate = new Date("2025-02-11T00:00:00+05:30").getTime();
+    const target = Math.max(0, Math.floor((Date.now() - startDate) / 86_400_000));
     const duration = 2000;
     const frameRate = 1000 / 60;
     const totalFrames = Math.round(duration / frameRate);
