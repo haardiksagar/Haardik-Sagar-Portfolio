@@ -5,6 +5,7 @@ import Currently from "./components/Currently";
 import AccordionList from "./components/AccordionList";
 import FadeInSection from "./components/FadeInSection";
 import Terminal from "./components/Terminal";
+import GitHubActivity from "./components/GitHubActivity";
 import Achievements from "./components/Achievements";
 import Footer from "./components/Footer";
 import ContactCTA from "./components/ContactCTA";
@@ -36,6 +37,13 @@ export default function Home() {
         <SectionLabel>Technical</SectionLabel>
         <Terminal />
       </section>
+
+      <FadeInSection>
+        <section className="mt-16">
+          <SectionLabel>GitHub activity</SectionLabel>
+          <GitHubActivity />
+        </section>
+      </FadeInSection>
           
       {/* <section className="mt-16">
         <SectionLabel>Achievements</SectionLabel>
