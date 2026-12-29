@@ -10,15 +10,15 @@ export default function ViewCounter() {
         const hasVisited = sessionStorage.getItem("has_visited");
         
         const url = hasVisited 
-          ? "https://api.counterapi.dev/v1/haardik-portfolio/visits" 
-          : "https://api.counterapi.dev/v1/haardik-portfolio/visits/up";
+          ? "https://portfolio-views.lucifer7572.workers.dev/" 
+          : "https://portfolio-views.lucifer7572.workers.dev/up";
         
         const res = await fetch(url);
         if (!res.ok) throw new Error("API error");
 
         const data = await res.json();
         
-        if (data.count) {
+        if (typeof data.count === "number") {
           setViews(data.count);
         } else {
           setViews("---");
@@ -28,7 +28,7 @@ export default function ViewCounter() {
           sessionStorage.setItem("has_visited", "true");
         }
       } catch (e) {
-        console.error("Failed to fetch view count (likely blocked by AdBlocker)", e);
+        console.error("Failed to fetch view count", e);
         setViews("---");
       }
     };
