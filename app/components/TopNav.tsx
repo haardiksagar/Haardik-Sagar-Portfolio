@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { profile } from "../content";
+import ThemeToggle from "./ThemeToggle";
 
 const NAV_ITEMS = [
   { id: "about", num: "00", label: "ABOUT" },
@@ -94,6 +95,10 @@ export default function TopNav() {
             );
           })}
         </nav>
+
+        <div className="sm:absolute sm:right-8 shrink-0">
+          <ThemeToggle variant="nav" />
+        </div>
       </div>
     </header>
   );
