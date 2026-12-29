@@ -7,7 +7,6 @@ import GitHubActivity from "./components/GitHubActivity";
 import Footer from "./components/Footer";
 import ContactCTA from "./components/ContactCTA";
 import SectionLabel from "./components/SectionLabel";
-import SideNav from "./components/SideNav";
 import TopNav from "./components/TopNav";
 import { projects } from "./content";
 
@@ -21,10 +20,12 @@ function BandDivider() {
 }
 
 export default function Home() {
+  const basePath =
+    process.env.NODE_ENV === "production" ? "/Haardik-Sagar-Portfolio" : "";
+
   return (
     <div className="relative min-h-screen overflow-x-clip">
       <TopNav />
-      <SideNav />
 
       {/* Continuous vertical hatched frame rails flanking the content column */}
       <div
@@ -39,9 +40,28 @@ export default function Home() {
         {/* Top horizontal frame line */}
         <BandDivider />
 
-        {/* Header */}
-        <div id="intro" className="mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-16">
-          <Header />
+        {/* Header with scoped background video */}
+        <div
+          id="intro"
+          className="relative overflow-hidden mx-auto max-w-content px-6 sm:px-8 py-12 sm:py-16"
+        >
+          <video
+            aria-hidden="true"
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover"
+          >
+            <source src={`${basePath}/assets/bg.mp4`} type="video/mp4" />
+          </video>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-black/45"
+          />
+          <div className="relative z-10">
+            <Header />
+          </div>
         </div>
 
         <BandDivider />
