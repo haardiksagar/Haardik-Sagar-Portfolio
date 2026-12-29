@@ -13,12 +13,12 @@ export default function AboutMe() {
 
       <div className="mt-8 flex flex-col-reverse md:flex-row gap-10 md:gap-14 items-start">
         {/* Text Content */}
-        <div className="flex-1 space-y-5 text-base sm:text-[18px] leading-relaxed text-muted max-w-[60ch]">
+        <div className="flex-1 space-y-5 text-base sm:text-[19px] leading-relaxed text-muted">
           <p dangerouslySetInnerHTML={{ __html: about.intro }} />
         </div>
 
         {/* Image */}
-        <div className="w-half md:w-48 flex-shrink-0">
+        <div className="w-half md:w-52 flex-shrink-0">
           <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
             {/* Using a standard img tag for simplicity based on the placeholder, but you can swap to next/image later */}
             <img
