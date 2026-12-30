@@ -82,7 +82,7 @@ export const projects = [
     tagline: "scalable URL shortener with stateless auth & analytics",
     detail: "A production-style URL shortening service featuring stateless authentication, rate limiting, analytics, and scalable backend architecture.",
     image: "assets/Trimly.png",
-    github: "https://github.com/haardiksagar",
+    github: "https://github.com/haardiksagar/Trimly",
     link: "https://github.com",
     techStack: "Spring Boot | Supabase | Vite | Vanilla JS",
     active: true,
